@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathMatrix | Análisis Inteligente de Arreglos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>MathMatrix</span>
+            </div>
+            <p class="tagline">Análisis de Arreglos y Estadisticas</p>
+        </div>
+
+        <div class="grid">
+            <!-- SECCIÓN 1 -->
+            <div class="card card-1">
+                <div class="card-header">
+                    <div class="icon"><i class="fas fa-diamond"></i></div>
+                    <h2>Valores Únicos</h2>
+                    <div class="badge">Problema 1</div>
+                </div>
+                <div class="card-content">
+                    <!-- DESCRIPCIÓN DETALLADA (versión anterior) -->
+                    <div class="description">
+                        <i class="fas fa-code-branch"></i>
+                        <strong>Proceso:</strong> Se define un arreglo con números enteros. Se recorre cada elemento y se verifica si su primera y última aparición coinciden (frecuencia = 1). Los que cumplen se agregan a un nuevo arreglo de únicos.<br>
+                        <strong>Variables usadas:</strong> <code>arregloUnicos</code> (original), <code>unicos</code> (resultado), <code>i</code>, <code>j</code> para bucles. Condicional: <code>if (arr.indexOf(val) === arr.lastIndexOf(val))</code>.
+                    </div>
+                    <button id="btnUnicos" class="btn-primary">
+                        <i class="fas fa-eye"></i> Mostrar Únicos
+                    </button>
+                    <div class="resultado" id="resultUnicos">
+                        <div class="placeholder"><i class="fas fa-chart-simple"></i> Esperando acción...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2 -->
+            <div class="card card-2">
+                <div class="card-header">
+                    <div class="icon"><i class="fas fa-layer-group"></i></div>
+                    <h2>Unión Ascendente</h2>
+                    <div class="badge">Problema 2</div>
+                </div>
+                <div class="card-content">
+                    <div class="description">
+                        <i class="fas fa-arrow-up-wide-short"></i>
+                        <strong>Proceso:</strong> Se crean dos arreglos, se concatenan en uno nuevo y se ordena ascendentemente con el método <code>sort((a,b)=>a-b)</code>. No se usan condicionales complejos, solo unión y ordenamiento.<br>
+                        <strong>Variables:</strong> <code>arrUnion1</code>, <code>arrUnion2</code>, <code>unionAsc</code>.
+                    </div>
+                    <button id="btnUnionAsc" class="btn-primary">
+                        <i class="fas fa-merge"></i> Unir y Ordenar
+                    </button>
+                    <div class="resultado" id="resultUnionAsc">
+                        <div class="placeholder"><i class="fas fa-chart-simple"></i> Esperando acción...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3 -->
+            <div class="card card-3">
+                <div class="card-header">
+                    <div class="icon"><i class="fas fa-trophy"></i></div>
+                    <h2>Moda Estadística</h2>
+                    <div class="badge">Problema 3</div>
+                </div>
+                <div class="card-content">
+                    <div class="description">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>Proceso:</strong> Se cuenta la frecuencia de cada número usando un objeto. Luego se encuentra el valor con la máxima frecuencia. Si hay múltiples modas, se muestran todas.<br>
+                        <strong>Variables:</strong> <code>arregloModa</code>, <code>frecuencias</code> (objeto), <code>maxFrec</code>, <code>modas</code> (arreglo). Bucle <code>for...of</code> y condicionales para comparar frecuencias.
+                    </div>
+                    <button id="btnModa" class="btn-primary">
+                        <i class="fas fa-calculator"></i> Calcular Moda
+                    </button>
+                    <div class="resultado" id="resultModa">
+                        <div class="placeholder"><i class="fas fa-chart-simple"></i> Esperando acción...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4 -->
+            <div class="card card-4">
+                <div class="card-header">
+                    <div class="icon"><i class="fas fa-arrow-down-wide-short"></i></div>
+                    <h2>Mínimos Descendentes</h2>
+                    <div class="badge">Problema 4</div>
+                </div>
+                <div class="card-content">
+                    <div class="description">
+                        <i class="fas fa-minimize"></i>
+                        <strong>Proceso:</strong> Dos arreglos del mismo tamaño. Por cada posición, se obtiene el menor valor entre ambos. Esos mínimos se guardan en un arreglo y luego se ordenan de manera descendente.<br>
+                        <strong>Variables:</strong> <code>arrMin1</code>, <code>arrMin2</code>, <code>minimos</code>, <code>i</code>. Bucle <code>for</code> y condicional <code>Math.min()</code>. Ordenamiento con <code>sort((a,b)=>b-a)</code>.
+                    </div>
+                    <button id="btnMinimosDesc" class="btn-primary">
+                        <i class="fas fa-sort-amount-down-alt"></i> Calcular Mínimos
+                    </button>
+                    <div class="resultado" id="resultMinimosDesc">
+                        <div class="placeholder"><i class="fas fa-chart-simple"></i> Esperando acción...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 5 -->
+            <div class="card card-5 card-fullwidth">
+                <div class="card-header">
+                    <div class="icon"><i class="fas fa-border-all"></i></div>
+                    <h2>Diagonal Principal</h2>
+                    <div class="badge">Problema 5</div>
+                </div>
+                <div class="card-content">
+                    <div class="description">
+                        <i class="fas fa-matrix"></i>
+                        <strong>Proceso:</strong> Se define una matriz cuadrada (misma cantidad de filas y columnas). Se recorre con un solo bucle <code>for</code> donde fila = columna, extrayendo los elementos de la diagonal principal.<br>
+                        <strong>Variables:</strong> <code>matrizCuadrada</code>, <code>diagonal</code>, <code>i</code>. Bucle simple <code>for (let i=0; i&lt;n; i++)</code>.
+                    </div>
+                    <button id="btnDiagonal" class="btn-primary">
+                        <i class="fas fa-chalkboard-user"></i> Mostrar Diagonal
+                    </button>
+                    <div class="resultado" id="resultDiagonal">
+                        <div class="placeholder"><i class="fas fa-chart-simple"></i> Esperando acción...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><i class="fas fa-microchip"></i> Fundamentos de Programacion | Universidad Da Vinci | Diego patiño - 2026</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
